@@ -36,26 +36,28 @@ class PostController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-            'user_id' => 'required|exists:users,id',
             'category_id' => 'required|exists:categories,id',
         ]);
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('images', 'public');
-
-            $validated['image'] = $path;
+            $validated['image'] = $request->file('image')->store('images', 'public');
         }
-        Post::create($validated);
 
-        return redirect()->route('posts.index')->with('success', 'Post is sucessfully created');
+       
+        $validated['user_id'] = auth()->id();
+
+        $post = \App\Models\Post::create($validated);
+
+        return redirect()->route('dashboard')->with('success', 'Post created successfully!');
     }
+
 
     /**
      * Display the specified resource.
      */
     public function show(Post $post)
     {
-        $post->load('comments.user','category','user');
+        $post->load('comments.user', 'category', 'user');
         return view('posts.show', compact('post'));
     }
 
@@ -63,10 +65,10 @@ class PostController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(Post $post)
-    {   
+    {
         $users = \App\Models\User::all();
         $categories = \App\Models\Category::all();
-        return view('posts.edit', compact('post','users','categories'));
+        return view('posts.edit', compact('post', 'users', 'categories'));
     }
 
     /**
