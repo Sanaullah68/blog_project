@@ -10,3 +10,4 @@ Route::get('/', function () {
 Route::get('/posts',[PostController::class, 'index']);
 
 Route::resource('posts', PostController::class);
+Route::get('/posts/{post}',[PostController::class,'show'])->name('posts.show');

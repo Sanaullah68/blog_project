@@ -14,7 +14,7 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::with('comments')->get();
-        return view('posts.index',compact('posts'));
+        return view('posts.index', compact('posts'));
     }
 
     /**
@@ -24,7 +24,7 @@ class PostController extends Controller
     {
         $users = \App\Models\User::all();
         $categories = \App\Models\Category::all();
-       return view('posts.create', compact('users','categories'));
+        return view('posts.create', compact('users', 'categories'));
     }
 
     /**
@@ -36,20 +36,18 @@ class PostController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'user_id' => 'required|exists:users,id',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
-        if($request->hasFile('image')){
-            $path = $request->file('image')->store('images','public');
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('images', 'public');
 
             $validated['image'] = $path;
         }
-
-        $validated['user_id'] = auth()->id() ?? 1;
-        $validated['category_id'] = 1;
-
         Post::create($validated);
 
-        return redirect()->route('posts.index')->with('success','Post is sucessfully created');
+        return redirect()->route('posts.index')->with('success', 'Post is sucessfully created');
     }
 
     /**
@@ -57,6 +55,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
+        $post->load('comments.user','category','user');
         return view('posts.show', compact('post'));
     }
 
@@ -64,8 +63,10 @@ class PostController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(Post $post)
-    {
-       return view('posts.edit', compact('post'));
+    {   
+        $users = \App\Models\User::all();
+        $categories = \App\Models\Category::all();
+        return view('posts.edit', compact('post','users','categories'));
     }
 
     /**
@@ -79,18 +80,15 @@ class PostController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
         ]);
 
-        if($request->hasFile('image')){
-            $path = $request->file('image')->store('images','public');
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('images', 'public');
 
             $validated['image'] = $path;
         }
 
-        $validated['user_id'] = auth()->id() ?? 1;
-        $validated['category_id'] = 1;
-
         Post::update($validated);
 
-        return redirect()->route('posts.index')->with('success','Post is sucessfully updated!');
+        return redirect()->route('posts.index')->with('success', 'Post is sucessfully updated!');
     }
 
     /**
@@ -101,6 +99,6 @@ class PostController extends Controller
         $post = Post::findOrFail($id);
         $post->delete();
 
-        return redirect()->route('posts.index')->with('success','post is successfully deleted');
+        return redirect()->route('posts.index')->with('success', 'post is successfully deleted');
     }
 }
