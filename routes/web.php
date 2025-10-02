@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
@@ -14,6 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     // Dashboard view
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/comments', [CommentsController::class, 'store'])->name('comments.store')->middleware('auth');
 
     // Profile routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

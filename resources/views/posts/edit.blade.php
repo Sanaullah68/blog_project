@@ -33,7 +33,7 @@
 
         {{-- Buttons --}}
         <div class="flex justify-between mt-6">
-            <a href="{{ route('posts.index') }}"
+            <a href="{{ route('dashboard') }}"
                class="px-6 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition">
                 Cancel
             </a>
