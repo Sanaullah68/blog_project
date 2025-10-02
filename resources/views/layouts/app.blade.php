@@ -11,7 +11,9 @@
     <!-- Navbar -->
     <nav class="bg-white shadow p-4 mb-6">
         <div class="max-w-5xl mx-auto flex justify-between items-center">
-            <h1 class="text-xl font-bold text-gray-800">My Blog</h1>
+            <a href="{{ route('posts.index') }}">
+                <h1 class="text-xl font-bold text-gray-800">My Blog</h1>
+            </a>
             <div class="space-x-4">
                 @auth
                     <span class="text-gray-700">Hi, {{ auth()->user()->name }}</span>

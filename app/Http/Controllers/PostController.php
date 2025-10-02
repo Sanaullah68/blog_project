@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -43,7 +42,7 @@ class PostController extends Controller
             $validated['image'] = $request->file('image')->store('images', 'public');
         }
 
-       
+
         $validated['user_id'] = auth()->id();
 
         $post = \App\Models\Post::create($validated);
@@ -66,8 +65,10 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
+        $this->authorize('update', $post);
         $users = \App\Models\User::all();
         $categories = \App\Models\Category::all();
+
         return view('posts.edit', compact('post', 'users', 'categories'));
     }
 
@@ -76,6 +77,7 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
+        $this->authorize('update', $post);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
@@ -89,6 +91,7 @@ class PostController extends Controller
         }
 
         Post::update($validated);
+        
 
         return redirect()->route('posts.index')->with('success', 'Post is sucessfully updated!');
     }
@@ -96,8 +99,10 @@ class PostController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Post $post, $id)
     {
+        $this->authorize('delete', $post); // Only author can delete
+        $post->delete();
         $post = Post::findOrFail($id);
         $post->delete();
 
