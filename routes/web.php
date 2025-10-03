@@ -5,7 +5,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PostController;
-
+use App\Http\Controllers\LikeController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -29,5 +29,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Public routes for posts (anyone can see)
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+Route::post('/posts/{post}/like', [LikeController::class, 'store'])->name('posts.like');
+Route::delete('/posts/{post}/like', [LikeController::class, 'destroy'])->name('posts.unlike');
 
 require __DIR__.'/auth.php';

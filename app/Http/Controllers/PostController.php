@@ -35,20 +35,31 @@ class PostController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-            'category_id' => 'required|exists:categories,id',
+            'category' => 'required|string|max:255', // text field instead of category_id
         ]);
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('images', 'public');
         }
 
+        // Find or create category by name
+        $category = \App\Models\Category::firstOrCreate([
+            'name' => $validated['category']
+        ]);
 
+        // Assign category_id
+        $validated['category_id'] = $category->id;
+        unset($validated['category']); // remove the raw text field, not needed in posts table
+
+        // Assign current user
         $validated['user_id'] = auth()->id();
 
-        $post = \App\Models\Post::create($validated);
+        // Create post
+        \App\Models\Post::create($validated);
 
         return redirect()->route('dashboard')->with('success', 'Post created successfully!');
     }
+
 
 
     /**
@@ -56,8 +67,9 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
+        $comments = $post->comments()->latest()->paginate(5);
         $post->load('comments.user', 'category', 'user');
-        return view('posts.show', compact('post'));
+        return view('posts.show', compact('post', 'comments'));
     }
 
     /**
@@ -91,7 +103,7 @@ class PostController extends Controller
         }
 
         Post::update($validated);
-        
+
 
         return redirect()->route('posts.index')->with('success', 'Post is sucessfully updated!');
     }

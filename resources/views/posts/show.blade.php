@@ -53,6 +53,40 @@
           </button>
         </form>
       </div>
+      <div class="mt-6">
+        <h3 class="text-lg font-semibold">Comments</h3>
+        <div class="space-y-4">
+          @foreach ($comments as $comment)
+            <div class="p-3 bg-gray-100 rounded-lg">
+              <p class="text-sm text-gray-700">{{ $comment->content }}</p>
+              <small class="text-gray-500">By {{ $comment->user->name }} -
+                {{ $comment->created_at->diffForHumans() }}</small>
+            </div>
+          @endforeach
+        </div>
+
+        <div class="mt-4">
+          {{ $comments->links() }}
+        </div>
+      </div>
+      {{-- Like/Unlike Button --}}
+      <div class="mt-6 flex items-center space-x-4">
+        <form action="{{ route('posts.like', $post->id) }}" method="POST">
+          @csrf
+          @if($post->likes->where('user_id', auth()->id())->count())
+            {{-- If user already liked, show unlike --}}
+            @method('DELETE')
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+              ❤️ Unlike ({{ $post->likes->count() }})
+            </button>
+          @else
+            {{-- If user has not liked, show like --}}
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+              👍 Like ({{ $post->likes->count() }})
+            </button>
+          @endif
+        </form>
+      </div>
 
       {{-- Back Button --}}
       <a href="{{ route('posts.index') }}"

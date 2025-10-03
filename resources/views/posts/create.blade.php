@@ -32,7 +32,7 @@
             <div>
                 <label class="block text-sm font-medium mb-1">Author</label>
                 <select name="user_id"
-                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
                     <option value="">Select User</option>
                     @foreach($users as $user)
                         <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
@@ -45,46 +45,41 @@
             {{-- Category Selection --}}
             <div>
                 <label class="block text-sm font-medium mb-1">Category</label>
-                <select name="category_id"
-                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
-                    <option value="">Select Category</option>
-                    @foreach($categories as $category)
-                        <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                            {{ $category->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <input type="text" name="category" value="{{ old('category') }}"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    placeholder="Enter category name">
             </div>
+
 
             {{-- Title --}}
             <div>
                 <label class="block text-sm font-medium mb-1">Title</label>
                 <input type="text" name="title" value="{{ old('title') }}"
-                       class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
             </div>
 
             {{-- Content --}}
             <div>
                 <label class="block text-sm font-medium mb-1">Content</label>
                 <textarea name="content" rows="5"
-                          class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">{{ old('content') }}</textarea>
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">{{ old('content') }}</textarea>
             </div>
 
             {{-- Image --}}
             <div>
                 <label class="block text-sm font-medium mb-1">Upload Image (optional)</label>
                 <input type="file" name="image"
-                       class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
             </div>
 
             {{-- Buttons --}}
             <div class="flex justify-between mt-6">
                 <a href="{{ route('posts.index') }}"
-                   class="px-6 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition">
+                    class="px-6 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition">
                     Cancel
                 </a>
                 <button type="submit"
-                        class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+                    class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition">
                     Create Post
                 </button>
             </div>
@@ -92,4 +87,5 @@
     </div>
 
 </body>
+
 </html>
